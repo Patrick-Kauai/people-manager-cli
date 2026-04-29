@@ -1,6 +1,6 @@
 # People Manager CLI
 
-Sistema simples de gerenciamento de pessoas via linha de comando em Python.
+Sistema de gerenciamento de pessoas via linha de comando em Python.
 
 ## Estrutura
 
@@ -23,7 +23,8 @@ python system.py
 ## Funcionalidades
 
 - Ver pessoas cadastradas
-- Cadastrar nova pessoa (nome e idade)
+- Cadastrar nova pessoa
+- Alterar cadastro existente
 - Sair do sistema
 
 Os dados são salvos em `records.txt` no formato `Nome;Idade`.

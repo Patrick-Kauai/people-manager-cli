@@ -1,46 +1,64 @@
-from lib.interface import header, readint
+from lib.interface import header, read_int, read_person, divider
 
-def file_exists(name):
+def file_exists(file):
     try:
-        a = open(name, 'rt')
-        a.close()
-    except FileNotFoundError:
+        with open(file, 'rt'):
+            return True
+    except OSError:
         return False
-    else:
-        return True
 
-def create_file(name):
+def create_file(file):
     try:
-        a = open(name, 'wt+')
-        a.close()
+        with open(file, 'wt+'):
+            print(f'Arquivo {file} criado com sucesso!')
     except OSError:
         print('Houve um ERRO na criação do arquivo!')
-    else:
-        print(f'Arquivo {name} criado com sucesso!')
 
-
-def show_file(name):
+def show_file(file):
     try:
-        with open(name, 'rt') as a:
+        with open(file, 'rt') as a:
             header('PESSOAS CADASTRADAS')
-            for line in a:
+            for i, line in enumerate(a):
                 data = line.replace('\n', '').split(';')
-                print(f"{data[0]:<42}{data[1] + ' Anos':>8}", end='\n')
+                print(f"{i+1:<1} - {data[0]:<38}{data[1] + ' Anos':>8}", end='\n')
+        divider()
     except OSError:
         print('Erro ao ler o arquivo!')
 
 def register(file):
     header('NOVO CADASTRO')
-    name = str(input('Nome: ')).strip()
-    age = readint('Idade: ')
+    name, age = read_person()
     try:
-        a = open(file, 'at')
+        with open(file, 'at') as a:
+            a.write(f'{name};{age}\n')
+    except OSError:
+        print('Houve um Erro ao escrever os dados!')
+    else:
+        print(f'Novo registro de {name} adicionado.')
+
+def alter_line(file):
+    try:
+        with open(file, 'r') as a:
+            lines = (a.readlines())
+    except FileNotFoundError:
+        print('Houve um Erro na abertura do arquivo!')
+        return
+    show_file(file)
+    select = read_int('Selecione a linha que deseja alterar: ')
+
+    if select < 1 or select > len(lines):
+        print('Linha inválida!')
+        return
+    divider()
+    name, age = read_person()
+
+    lines[select-1] = f'{name};{age}\n'
+    try:
+        with open(file, 'w') as a:
+            a.writelines(lines)
     except FileNotFoundError:
         print('Houve um Erro na abertura do arquivo!')
     else:
-        try:
-            a.write(f'{name};{age}\n')
-        except OSError:
-            print('Houve um Erro ao escrever os dados!')
-        else:
-            print(f'Novo registro de {name} adicionado.')
+        divider()
+        print(f'Registro {select} alterado para:')
+        print(f"{select} - {name:<38}{str(age) + ' Anos':>8}", end='\n')
