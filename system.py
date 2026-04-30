@@ -1,4 +1,4 @@
-from lib.file import file_exists, create_file, show_file, register, alter_line
+from lib.file import file_exists, create_file, show_file, register, alter_line, delete_line
 from lib.interface import header, menu
 from time import sleep
 
@@ -7,7 +7,7 @@ file = 'records.txt'
 if not file_exists(file):
     create_file(file)
 
-options = ['Ver pessoas cadastradas','Cadastrar nova Pessoa','Alterar cadastro','Sair do sistema']
+options = ['Ver pessoas cadastradas','Cadastrar nova Pessoa','Alterar cadastro','Excluir linha','Sair do sistema']
 
 while True:
     try:
@@ -19,6 +19,8 @@ while True:
         elif option == 3:
             alter_line(file)
         elif option == 4:
+            delete_line(file)
+        elif option == 5:
             header('Saindo do sistema... Até logo!')
             break
         else:
